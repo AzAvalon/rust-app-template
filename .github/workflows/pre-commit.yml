@@ -20,7 +20,7 @@ jobs:
     with:
       # Toolchain of the rustfmt and clippy hooks; keep it on the base image's
       # renovate: datasource=github-releases depName=rust-lang/rust
-      rust-version: "1.100.0"
+      rust-version: "1.100.1"
       github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
     secrets:
       github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
