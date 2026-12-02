@@ -33,7 +33,7 @@ repos:
         types_or: [rust, toml]
         pass_filenames: false
   - repo: https://github.com/norwoodj/helm-docs
-    rev: v1.14.2
+    rev: v1.15.1
     hooks:
       - id: helm-docs-container
         entry: jnorwood/helm-docs:v1.14.2
