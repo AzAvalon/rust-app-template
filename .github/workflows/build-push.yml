@@ -41,14 +41,14 @@ jobs:
       - run: "true"
 
   test-chart:
-    uses: AzAvalon/workflows/.github/workflows/_tests_chart.yml@459f938778be2a1d56a5cf963a5bbc715bd78c23 # 0.2.0
+    uses: AzAvalon/workflows/.github/workflows/_tests_chart.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
     permissions:
       contents: read
 
   build-push-docker:
     needs:
       - env-vars
-    uses: AzAvalon/workflows/.github/workflows/_build_push_docker.yml@459f938778be2a1d56a5cf963a5bbc715bd78c23 # 0.2.0
+    uses: AzAvalon/workflows/.github/workflows/_build_push_docker.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
     permissions:
       contents: read
       id-token: write # cosign keyless signing
@@ -67,7 +67,7 @@ jobs:
       - env-vars
       - test-chart
     if: ${{ needs.env-vars.outputs.PUSH == 'true' }}
-    uses: AzAvalon/workflows/.github/workflows/_publish_chart.yml@459f938778be2a1d56a5cf963a5bbc715bd78c23 # 0.2.0
+    uses: AzAvalon/workflows/.github/workflows/_publish_chart.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
     permissions:
       contents: read
       packages: write # push to ghcr.io
@@ -81,7 +81,7 @@ jobs:
       - build-push-docker
       - test-chart
     if: ${{ needs.env-vars.outputs.PUSH == 'true' }}
-    uses: AzAvalon/workflows/.github/workflows/_integration_tests.yml@459f938778be2a1d56a5cf963a5bbc715bd78c23 # 0.2.0
+    uses: AzAvalon/workflows/.github/workflows/_integration_tests.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
     permissions:
       contents: read
     with:
