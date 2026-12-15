@@ -23,7 +23,7 @@ jobs:
       contents: read # the App token pushes the branch and opens the PR
     with:
       # renovate: datasource=docker depName=ghcr.io/azavalon/base
-      container-image: ghcr.io/azavalon/base:0.2.0-rust-debian-dev@sha256:c5d45c742729e32404ff552a619099b5154f7f72a99e6d199644ea05b929fff3
+      container-image: ghcr.io/azavalon/base:0.5.1-rust-debian-dev@sha256:88f3862a70c12cf9a36ddc170039044c959410c1366f7e49ede955507454b4ed
       github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
     secrets:
       github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
