@@ -2,7 +2,7 @@
 
 # Build stage: the dev base image has the Rust toolchain and runs as the app
 # user (uid 1001).
-FROM ghcr.io/azavalon/base:0.2.0-rust-debian-dev@sha256:c5d45c742729e32404ff552a619099b5154f7f72a99e6d199644ea05b929fff3 AS builder
+FROM ghcr.io/azavalon/base:0.5.1-rust-debian-dev@sha256:88f3862a70c12cf9a36ddc170039044c959410c1366f7e49ede955507454b4ed AS builder
 
 WORKDIR /opt/app/build
 COPY --chown=app:app .cargo ./.cargo
@@ -22,7 +22,7 @@ RUN --mount=type=cache,uid=1001,gid=1001,id=cargo-registry,target=/usr/local/car
 
 
 # Runtime stage: Debian slim, CA certificates and the app user, nothing else.
-FROM ghcr.io/azavalon/base:0.2.0-rust-debian@sha256:62ac5ef68eac3ca2f6b3fa1c7a49a687ea7b241efb4cb371f219ca40b438cbfd AS production
+FROM ghcr.io/azavalon/base:0.5.1-rust-debian@sha256:39ab1cc95146fdf6e0cb8d11a83240ba82534faca7738d36eaec8043b5c29eaa AS production
 
 # Owned by root: the app user can run the binary, not change it
 COPY --link --from=builder /opt/app/app /usr/local/bin/app
