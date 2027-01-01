@@ -21,7 +21,7 @@ permissions:
 jobs:
   packages:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
-    uses: AzAvalon/workflows/.github/workflows/_pr_packages_cleanup.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
+    uses: AzAvalon/workflows/.github/workflows/_pr_packages_cleanup.yml@620de4f4982262d60ad9a7a4ee61db3f1a65fab8 # 0.6.1
     permissions:
       contents: read
       packages: write
@@ -31,7 +31,7 @@ jobs:
 
   caches:
     if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
-    uses: AzAvalon/workflows/.github/workflows/_pr_cache_cleanup.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
+    uses: AzAvalon/workflows/.github/workflows/_pr_cache_cleanup.yml@620de4f4982262d60ad9a7a4ee61db3f1a65fab8 # 0.6.1
     permissions:
       contents: read
     with:
